@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Angelica ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(180deg, #ff6b6b 0%, #ff8e8e 40%, #ffb38a 100%);
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+            text-align: center;
+        }
+
+        /* Contenedor Principal */
+        .container {
+            /* CORRECCIÓN: Position relative y z-index alto para asegurar que los botones funcionen */
+            position: relative; 
+            z-index: 100;
+            
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            max-width: 90%;
+            width: 450px;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            line-height: 1.2;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        /* Botones */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            height: 100px;
+            width: 100%;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            outline: none; /* Eliminar borde azul al hacer click en móviles */
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #btnYes {
+            background-color: #fff;
+            color: #ff6b6b;
+            z-index: 10;
+        }
+
+        #btnYes:hover {
+            transform: scale(1.05);
+            background-color: #ffe5e5;
+        }
+
+        #btnNo {
+            background-color: rgba(255, 255, 255, 0.3);
+            color: #fff;
+            border: 1px solid #fff;
+            z-index: 10;
+        }
+
+        /* Mensaje Final */
+        #finalMessage {
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+        
+        .message-content {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 10px;
+        }
+
+        .heart-icon {
+            font-size: 3rem;
+            margin-bottom: 5px;
+            display: block;
+            animation: beat 1s infinite;
+        }
+
+        .signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            margin-top: 25px;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        /* --- ANIMACIONES DE FONDO (GLOBOS) --- */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 40px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            animation: floatUp 15s linear infinite;
+            z-index: 1;
+            /* CORRECCIÓN CRÍTICA: Esto evita que los globos bloqueen los clicks */
+            pointer-events: none; 
+        }
+        
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .b1 { left: 10%; animation-duration: 8s; background-color: rgba(255, 235, 238, 0.6); transform: scale(1.2); }
+        .b2 { left: 25%; animation-duration: 12s; background-color: rgba(255, 205, 210, 0.5); }
+        .b3 { left: 45%; animation-duration: 10s; background-color: rgba(239, 154, 154, 0.4); transform: scale(0.8); }
+        .b4 { left: 70%; animation-duration: 14s; background-color: rgba(255, 171, 145, 0.5); transform: scale(1.1); }
+        .b5 { left: 85%; animation-duration: 9s; background-color: rgba(255, 204, 188, 0.6); }
+
+        .confetti {
+            position: fixed;
+            color: #fff;
+            z-index: 200;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { bottom: -100px; opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { bottom: 110vh; opacity: 0; }
+        }
+
+        @keyframes floatDown {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="balloon b1"></div>
+    <div class="balloon b2"></div>
+    <div class="balloon b3"></div>
+    <div class="balloon b4"></div>
+    <div class="balloon b5"></div>
+
+    <div class="container">
+        <div id="questionScreen">
+            <h1>¿Quieres ser mi San Valentín?</h1>
+            <p>Tengo un plan especial pensado solo para ti...</p>
+            <div class="buttons">
+                <button id="btnYes">¡Sí!</button>
+                <button id="btnNo">No</button>
+            </div>
+        </div>
+
+        <div id="finalMessage">
+            <span class="heart-icon">❤️</span>
+            <h1>¡Lo sabía!</h1>
+            
+            <div class="message-content">
+                <p>
+                    Eres mi persona favorita en el mundo.<br><br>
+                    Sabía que dirías que sí, así que me adelanté:<br>
+                    <strong>Ya tenemos la reserva hecha para nuestra cita con el atardecer.</strong>
+                </p>
+                <p>
+                    Nos vemos el <strong>sábado 14.</strong><br>
+                    ¡Paso por ti a las <strong>2:00 PM</strong>, listos para salir!
+                </p>
+            </div>
+
+            <div class="signature">
+                ❤️ Kevin & Angelica ❤️
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            /* --- LÓGICA --- */
+            const btnYes = document.getElementById('btnYes');
+            const btnNo = document.getElementById('btnNo');
+            const questionScreen = document.getElementById('questionScreen');
+            const finalMessage = document.getElementById('finalMessage');
+
+            let noClickCount = 0;
+            let currentScale = 1;
+
+            // Función para crear confeti
+            function createConfetti() {
+                const colors = ['#ff6b6b', '#fff', '#ffb38a'];
+                for(let i=0; i<50; i++) {
+                    const conf = document.createElement('div');
+                    conf.innerText = '❤';
+                    conf.className = 'confetti';
+                    conf.style.left = Math.random() * 100 + 'vw';
+                    conf.style.top = -10 + 'px';
+                    conf.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                    conf.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    conf.style.animation = `floatDown ${Math.random() * 3 + 2}s linear forwards`;
+                    document.body.appendChild(conf);
+                }
+            }
+
+            // EVENTO BOTÓN NO
+            btnNo.addEventListener('click', () => {
+                noClickCount++;
+                
+                // Aumentar tamaño del botón SÍ
+                currentScale += 1.5;
+                btnYes.style.transform = `scale(${currentScale})`;
+                
+                // Asegurar que el botón SÍ esté por encima de todo cuando crece
+                btnYes.style.position = 'relative'; 
+                btnYes.style.zIndex = 1000;
+
+                // En el tercer intento, el botón SÍ ocupa toda la pantalla
+                if (noClickCount >= 3) {
+                    btnYes.style.position = 'fixed';
+                    btnYes.style.top = '0';
+                    btnYes.style.left = '0';
+                    btnYes.style.width = '100vw';
+                    btnYes.style.height = '100vh';
+                    btnYes.style.borderRadius = '0';
+                    btnYes.style.transform = 'scale(1)'; // Reiniciar escala para que ocupe bien la pantalla
+                    btnYes.innerText = "¡SÍ! (Ya no hay otra opción 😉)";
+                    btnYes.style.display = 'flex';
+                    btnYes.style.justifyContent = 'center';
+                    btnYes.style.alignItems = 'center';
+                    btnYes.style.fontSize = '3rem';
+                    
+                    // Ocultar botón NO
+                    btnNo.style.display = 'none';
+                }
+            });
+
+            // EVENTO BOTÓN SÍ
+            btnYes.addEventListener('click', () => {
+                // Ocultar pantalla de pregunta
+                questionScreen.style.display = 'none';
+                
+                // Si el botón se hizo gigante, lo ocultamos
+                btnYes.style.display = 'none';
+                
+                // Mostrar mensaje final
+                finalMessage.style.display = 'block';
+                
+                // Lanzar confeti
+                createConfetti();
+            });
+        });
+    </script>
+</body>
+</html>
